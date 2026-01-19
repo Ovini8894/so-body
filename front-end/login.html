@@ -21,7 +21,7 @@
 
       <!-- Adicionando toggle entre login e cadastro -->
       <div id="login-view">
-        <h1 class="login-title">Bem-vinda!</h1>
+        <h1 class="login-title">Bem-vindo(a)!</h1>
         <p class="login-subtitle">Entre na sua conta para continuar comprando</p>
 
         <form class="login-form" id="login-form">
@@ -42,7 +42,7 @@
             </label>
             <a href="#" class="forgot-password" id="show-forgot-password">Esqueceu a senha?</a>
           </div>
-
+          <p id="login-message"></p>
           <button type="submit" class="login-btn">Entrar</button>
         </form>
 
@@ -153,8 +153,8 @@
       </div>
     </div>
   </div>
-
-  <script src="api.js"></script>
+  <script src="login.js"></script>
+  <!-- <script src="api.js"></script>
   <script>
     // Toggle entre views
     const loginView = document.getElementById('login-view');
@@ -191,11 +191,24 @@
       loginView.style.display = 'block';
     });
 
+    // State for password recovery
+    let recoveryEmail = '';
+    let recoveryCode = '';
+
     // Processar formulário de esqueci senha
-    document.getElementById('forgot-password-form')?.addEventListener('submit', (e) => {
+    document.getElementById('forgot-password-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      forgotPasswordView.style.display = 'none';
-      verificationView.style.display = 'block';
+      const email = document.getElementById('forgot-email').value;
+
+      try {
+        await API.auth.forgotPassword(email);
+        recoveryEmail = email; // Save email for next steps
+        alert('Código de verificação enviado para ' + email + '. (Verifique seu email!)');
+        forgotPasswordView.style.display = 'none';
+        verificationView.style.display = 'block';
+      } catch (error) {
+        alert('Erro: ' + error.message);
+      }
     });
 
     // Auto-focus nos inputs de verificação
@@ -217,18 +230,42 @@
     // Processar código de verificação
     document.getElementById('verification-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      // Collect code from inputs
+      let code = '';
+      verificationInputs.forEach(input => {
+        code += input.value;
+      });
+
+      if (code.length !== 6) {
+        alert('Por favor, digite o código completo de 6 dígitos.');
+        return;
+      }
+
+      recoveryCode = code; // Save code for final step
       verificationView.style.display = 'none';
       resetPasswordView.style.display = 'block';
     });
 
     // Reenviar código
-    document.getElementById('resend-code')?.addEventListener('click', (e) => {
+    document.getElementById('resend-code')?.addEventListener('click', async (e) => {
       e.preventDefault();
-      alert('Código reenviado para seu email!');
+      if (recoveryEmail) {
+        try {
+          await API.auth.forgotPassword(recoveryEmail);
+          alert('Código reenviado para ' + recoveryEmail);
+        } catch (error) {
+          alert('Erro ao reenviar: ' + error.message);
+        }
+      } else {
+        alert('Email não encontrado. Comece novamente.');
+        verificationView.style.display = 'none';
+        forgotPasswordView.style.display = 'block';
+      }
     });
 
     // Processar nova senha
-    document.getElementById('reset-password-form')?.addEventListener('submit', (e) => {
+    document.getElementById('reset-password-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const newPassword = document.getElementById('new-password').value;
       const confirmPassword = document.getElementById('confirm-new-password').value;
@@ -238,64 +275,82 @@
         return;
       }
 
-      alert('Senha alterada com sucesso!');
-      resetPasswordView.style.display = 'none';
-      loginView.style.display = 'block';
-    });
+    //   try {
+    //     await API.auth.resetPassword(recoveryEmail, recoveryCode, newPassword);
+    //     alert('Senha alterada com sucesso! Faça login com sua nova senha.');
 
-    // Processar cadastro com API
-    document.getElementById('register-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('register-name').value;
-      const email = document.getElementById('register-email').value;
-      const password = document.getElementById('register-password').value;
-      const confirm = document.getElementById('register-confirm').value;
+    //     // Reset state
+    //     recoveryEmail = '';
+    //     recoveryCode = '';
+    //     document.getElementById('forgot-password-form').reset();
+    //     document.getElementById('verification-form').reset();
+    //     document.getElementById('reset-password-form').reset();
 
-      if (password !== confirm) {
-        alert('As senhas não coincidem!');
-        return;
-      }
+    //     resetPasswordView.style.display = 'none';
+    //     loginView.style.display = 'block';
+    //   } catch (error) {
+    //     alert('Erro ao alterar senha: ' + error.message);
+    //     // If code expired or invalid, might need to go back
+    //     if (error.message.includes('Código')) {
+    //       resetPasswordView.style.display = 'none';
+    //       verificationView.style.display = 'block';
+    //     }
+    //   }
+    // });
 
-      try {
-        await API.auth.register(name, email, password);
-        alert('Conta criada com sucesso! Faça login para continuar.');
-        registerView.style.display = 'none';
-        loginView.style.display = 'block';
-      } catch (error) {
-        alert('Erro ao criar conta: ' + error.message);
-      }
-    });
+    // // Processar cadastro com API
+    // document.getElementById('register-form')?.addEventListener('submit', async (e) => {
+    //   e.preventDefault();
+    //   const name = document.getElementById('register-name').value;
+    //   const email = document.getElementById('register-email').value;
+    //   const password = document.getElementById('register-password').value;
+    //   const confirm = document.getElementById('register-confirm').value;
 
-    // Processar login com API
-    document.getElementById('login-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
+    //   if (password !== confirm) {
+    //     alert('As senhas não coincidem!');
+    //     return;
+    //   }
 
-      try {
-        const data = await API.auth.login(email, password);
+    //   try {
+    //     await API.auth.register(name, email, password);
+    //     alert('Conta criada com sucesso! Faça login para continuar.');
+    //     registerView.style.display = 'none';
+    //     loginView.style.display = 'block';
+    //   } catch (error) {
+    //     alert('Erro ao criar conta: ' + error.message);
+    //   }
+    // });
 
-        // Redirecionar baseado no role do usuário
-        if (data.user.role === 'ADMIN') {
-          window.location.href = 'admin.html';
-        } else {
-          window.location.href = 'index.html';
-        }
-      } catch (error) {
-        alert('Erro ao fazer login: ' + error.message);
-      }
-    });
+    // // Processar login com API
+    // document.getElementById('login-form')?.addEventListener('submit', async (e) => {
+    //   e.preventDefault();
+    //   const email = document.getElementById('login-email').value;
+    //   const password = document.getElementById('login-password').value;
 
-    // Verificar se já está logado
-    if (API.auth.isAuthenticated()) {
-      const user = API.auth.getUser();
-      if (user.role === 'ADMIN') {
-        window.location.href = 'admin.html';
-      } else {
-        window.location.href = 'index.html';
-      }
-    }
-  </script>
+    //   try {
+    //     const data = await API.auth.login(email, password);
+
+    //     // Redirecionar baseado no role do usuário
+    //     if (data.user.role === 'ADMIN') {
+    //       window.location.href = 'admin.html';
+    //     } else {
+    //       window.location.href = 'profile.html';
+    //     }
+    //   } catch (error) {
+    //     alert('Erro ao fazer login: ' + error.message);
+    //   }
+    // });
+
+    // // Verificar se já está logado
+    // if (API.auth.isAuthenticated()) {
+    //   const user = API.auth.getUser();
+    //   if (user.role === 'ADMIN') {
+    //     window.location.href = 'admin.html';
+    //   } else {
+    //     window.location.href = 'profile.html';
+    //   }
+    // }
+  </script> -->
 </body>
 
 </html>

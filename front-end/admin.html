@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,13 +11,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="admin-page">
   <!-- Sidebar -->
   <aside class="admin-sidebar">
     <div class="admin-logo">
       <img src="images/whitesobody-removebg-preview.png" alt="Logo SÓ BODY">
     </div>
-    
+
     <nav>
       <ul class="admin-menu">
         <li class="admin-menu-item">
@@ -62,7 +64,7 @@
           </a>
         </li>
         <li class="admin-menu-item">
-          <a href="index.html" class="admin-menu-link">
+          <a href="#" class="admin-menu-link" id="admin-logout-btn">
             <i class="fas fa-sign-out-alt"></i>
             <span>Sair</span>
           </a>
@@ -103,7 +105,7 @@
             <div class="stat-value">R$ 2.450</div>
           </div>
         </div>
-        
+
         <div class="stat-card">
           <div class="stat-icon blue">
             <i class="fas fa-shopping-bag"></i>
@@ -113,7 +115,7 @@
             <div class="stat-value">127</div>
           </div>
         </div>
-        
+
         <div class="stat-card">
           <div class="stat-icon green">
             <i class="fas fa-users"></i>
@@ -123,7 +125,7 @@
             <div class="stat-value">1.543</div>
           </div>
         </div>
-        
+
         <div class="stat-card">
           <div class="stat-icon orange">
             <i class="fas fa-box"></i>
@@ -143,7 +145,7 @@
             Ver todos <i class="fas fa-arrow-right"></i>
           </a>
         </div>
-        
+
         <table class="admin-table">
           <thead>
             <tr>
@@ -222,7 +224,7 @@
             <span>Adicionar Produto</span>
           </button>
         </div>
-        
+
         <div class="products-grid">
           <div class="product-item">
             <img src="/placeholder.svg?height=200&width=200" alt="Produto" class="product-item-image">
@@ -240,7 +242,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="product-item">
             <img src="/placeholder.svg?height=200&width=200" alt="Produto" class="product-item-image">
             <div class="product-item-info">
@@ -257,7 +259,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="product-item">
             <img src="/placeholder.svg?height=200&width=200" alt="Produto" class="product-item-image">
             <div class="product-item-info">
@@ -274,7 +276,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="product-item">
             <img src="/placeholder.svg?height=200&width=200" alt="Produto" class="product-item-image">
             <div class="product-item-info">
@@ -313,7 +315,7 @@
             </div>
           </div>
         </div>
-        
+
         <table class="admin-table">
           <thead>
             <tr>
@@ -402,7 +404,7 @@
             <span>Adicionar Cliente</span>
           </button>
         </div>
-        
+
         <table class="admin-table">
           <thead>
             <tr>
@@ -476,7 +478,7 @@
             <span>Adicionar Categoria</span>
           </button>
         </div>
-        
+
         <div class="categories-grid">
           <div class="category-card">
             <div class="category-icon" style="background: linear-gradient(135deg, #D4AF37 0%, #C4A053 100%);">
@@ -491,7 +493,7 @@
               <button class="action-btn delete" data-category-id="bodies"><i class="fas fa-trash"></i></button>
             </div>
           </div>
-          
+
           <div class="category-card">
             <div class="category-icon" style="background: linear-gradient(135deg, #8B7355 0%, #A0826D 100%);">
               <i class="fas fa-shopping-bag"></i>
@@ -505,7 +507,7 @@
               <button class="action-btn delete" data-category-id="bolsas"><i class="fas fa-trash"></i></button>
             </div>
           </div>
-          
+
           <div class="category-card">
             <div class="category-icon" style="background: linear-gradient(135deg, #C19A6B 0%, #D4AF37 100%);">
               <i class="fas fa-female"></i>
@@ -519,7 +521,7 @@
               <button class="action-btn delete" data-category-id="vestidos"><i class="fas fa-trash"></i></button>
             </div>
           </div>
-          
+
           <div class="category-card">
             <div class="category-icon" style="background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);">
               <i class="fas fa-gem"></i>
@@ -541,7 +543,7 @@
     <div id="relatorios-section" class="admin-section">
       <section class="admin-content">
         <h2 class="admin-content-title">Relatórios e Análises</h2>
-        
+
         <div class="reports-grid">
           <div class="report-card">
             <div class="report-header">
@@ -562,7 +564,7 @@
               <i class="fas fa-arrow-up"></i> +15% vs mês anterior
             </div>
           </div>
-          
+
           <div class="report-card">
             <div class="report-header">
               <h3>Produtos Mais Vendidos</h3>
@@ -586,7 +588,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="report-card">
             <div class="report-header">
               <h3>Taxa de Conversão</h3>
@@ -607,7 +609,7 @@
               <i class="fas fa-arrow-up"></i> +0.5% vs semana anterior
             </div>
           </div>
-          
+
           <div class="report-card">
             <div class="report-header">
               <h3>Ticket Médio</h3>
@@ -629,7 +631,7 @@
             </div>
           </div>
         </div>
-        
+
       </section>
     </div>
 
@@ -637,7 +639,7 @@
     <div id="configuracoes-section" class="admin-section">
       <section class="admin-content">
         <h2 class="admin-content-title">Configurações da Loja</h2>
-        
+
         <div class="settings-container">
           <div class="settings-card">
             <div class="settings-header">
@@ -668,7 +670,7 @@ Uberlândia - MG, 38400-000</textarea>
               </button>
             </form>
           </div>
-          
+
           <div class="settings-card">
             <div class="settings-header">
               <i class="fas fa-shipping-fast"></i>
@@ -693,7 +695,7 @@ Uberlândia - MG, 38400-000</textarea>
               </button>
             </form>
           </div>
-          
+
           <div class="settings-card">
             <div class="settings-header">
               <i class="fas fa-credit-card"></i>
@@ -726,7 +728,7 @@ Uberlândia - MG, 38400-000</textarea>
               Salvar Alterações
             </button>
           </div>
-          
+
           <div class="settings-card">
             <div class="settings-header">
               <i class="fas fa-bell"></i>
@@ -784,7 +786,7 @@ Uberlândia - MG, 38400-000</textarea>
             </select>
           </div>
         </div>
-        
+
         <div class="form-row">
           <div class="form-group">
             <label for="product-price">Preço</label>
@@ -795,17 +797,17 @@ Uberlândia - MG, 38400-000</textarea>
             <input type="number" id="product-stock" placeholder="Quantidade disponível" min="0" required>
           </div>
         </div>
-        
+
         <div class="form-group">
           <label for="product-description">Descrição</label>
           <textarea id="product-description" placeholder="Descreva o produto..." rows="4"></textarea>
         </div>
-        
+
         <div class="form-group">
           <label for="product-image">Imagem do Produto</label>
           <input type="file" id="product-image" accept="image/*">
         </div>
-        
+
         <div class="form-group">
           <label>Tamanhos Disponíveis</label>
           <div class="size-options">
@@ -816,7 +818,7 @@ Uberlândia - MG, 38400-000</textarea>
             <label><input type="checkbox" value="GG"> GG</label>
           </div>
         </div>
-        
+
         <div class="modal-actions">
           <button type="button" class="modal-btn-cancel">Cancelar</button>
           <button type="submit" class="modal-btn-save">
@@ -840,7 +842,7 @@ Uberlândia - MG, 38400-000</textarea>
           <label for="category-name">Nome da Categoria</label>
           <input type="text" id="category-name" required>
         </div>
-        
+
         <div class="form-group">
           <label for="category-icon">Ícone</label>
           <select id="category-icon" required>
@@ -853,12 +855,12 @@ Uberlândia - MG, 38400-000</textarea>
             <option value="fa-glasses">Óculos</option>
           </select>
         </div>
-        
+
         <div class="form-group">
           <label for="category-color">Cor</label>
           <input type="color" id="category-color" value="#D4AF37">
         </div>
-        
+
         <div class="modal-actions">
           <button type="button" class="modal-btn-cancel">Cancelar</button>
           <button type="submit" class="modal-btn-save">
@@ -1134,6 +1136,9 @@ Uberlândia - MG, 38400-000</textarea>
     </div>
   </div>
 
+  <script src="api.js"></script>
+  <script src="route-protection.js"></script>
   <script src="admin.js"></script>
 </body>
+
 </html>

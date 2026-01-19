@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,15 +11,18 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <!-- Navbar -->
   <nav class="navbar">
     <div class="navbar-brand">
       <span class="brand-logo">
-        <img src="images/whitesobody-removebg-preview.png" alt="Logo SÓ BODY">
+        <a href="index.html">
+          <img src="images/whitesobody-removebg-preview.png" alt="Logo SÓ BODY">
+        </a>
       </span>
     </div>
-    
+
     <div class="navbar-menu">
       <a href="index.html" class="navbar-item">INÍCIO</a>
       <a href="catalog.html" class="navbar-item">PRODUTOS</a>
@@ -26,7 +30,7 @@
       <a href="index.html#contato" class="navbar-item">CONTATO</a>
       <a href="delivery.html" class="navbar-item">RASTREIO</a>
     </div>
-    
+
     <div class="navbar-icons">
       <a href="#" class="navbar-icon" aria-label="Buscar">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -49,7 +53,7 @@
         <span class="cart-badge">3</span>
       </a>
     </div>
-    
+
     <!-- Adicionando botão toggle do menu mobile -->
     <button class="navbar-toggle" aria-label="Menu">
       <span></span>
@@ -61,137 +65,69 @@
   <!-- Cart Page -->
   <div class="cart-page">
     <div class="cart-container">
-      <!-- Breadcrumb -->
-      <div class="breadcrumb">
-        <a href="index.html">Início</a>
-        <i class="fas fa-chevron-right"></i>
-        <span>Carrinho</span>
-      </div>
-
-      <h1 class="cart-title">Meu Carrinho</h1>
-
-      <div class="cart-content">
-        <!-- Cart Items -->
-        <div class="cart-items">
-          <div class="cart-item">
-            <div class="item-image">
-              <img src="/placeholder.svg?height=120&width=120" alt="Body Preto">
-            </div>
-            <div class="item-details">
-              <h3 class="item-name">Body Preto Básico</h3>
-              <p class="item-size">Tamanho: M</p>
-              <p class="item-color">Cor: Preto</p>
-            </div>
-            <div class="item-quantity">
-              <button class="qty-btn" onclick="updateQuantity(1, -1)">
-                <i class="fas fa-minus"></i>
-              </button>
-              <input type="number" value="1" min="1" class="qty-input" readonly>
-              <button class="qty-btn" onclick="updateQuantity(1, 1)">
-                <i class="fas fa-plus"></i>
-              </button>
-            </div>
-            <div class="item-price">R$ 89,90</div>
-            <button class="item-remove" onclick="removeItem(1)">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
-
-          <div class="cart-item">
-            <div class="item-image">
-              <img src="/placeholder.svg?height=120&width=120" alt="Bolsa Caramelo">
-            </div>
-            <div class="item-details">
-              <h3 class="item-name">Bolsa Caramelo</h3>
-              <p class="item-size">Tamanho: Único</p>
-              <p class="item-color">Cor: Caramelo</p>
-            </div>
-            <div class="item-quantity">
-              <button class="qty-btn" onclick="updateQuantity(2, -1)">
-                <i class="fas fa-minus"></i>
-              </button>
-              <input type="number" value="1" min="1" class="qty-input" readonly>
-              <button class="qty-btn" onclick="updateQuantity(2, 1)">
-                <i class="fas fa-plus"></i>
-              </button>
-            </div>
-            <div class="item-price">R$ 149,90</div>
-            <button class="item-remove" onclick="removeItem(2)">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
-
-          <div class="cart-item">
-            <div class="item-image">
-              <img src="/placeholder.svg?height=120&width=120" alt="Body Branco">
-            </div>
-            <div class="item-details">
-              <h3 class="item-name">Body Branco Decote</h3>
-              <p class="item-size">Tamanho: P</p>
-              <p class="item-color">Cor: Branco</p>
-            </div>
-            <div class="item-quantity">
-              <button class="qty-btn" onclick="updateQuantity(3, -1)">
-                <i class="fas fa-minus"></i>
-              </button>
-              <input type="number" value="2" min="1" class="qty-input" readonly>
-              <button class="qty-btn" onclick="updateQuantity(3, 1)">
-                <i class="fas fa-plus"></i>
-              </button>
-            </div>
-            <div class="item-price">R$ 189,80</div>
-            <button class="item-remove" onclick="removeItem(3)">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
+      <div class="cart-golden-wrapper">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+          <a href="index.html">Início</a>
+          <i class="fas fa-chevron-right"></i>
+          <span>Carrinho</span>
         </div>
 
-        <!-- Cart Summary -->
-        <div class="cart-summary">
-          <h2 class="summary-title">Resumo do Pedido</h2>
-          
-          <div class="summary-item">
-            <span>Subtotal</span>
-            <span>R$ 429,60</span>
-          </div>
-          
-          <div class="summary-item">
-            <span>Frete</span>
-            <span class="shipping-info">
-              <i class="fas fa-info-circle" title="Calculado no checkout"></i>
-              R$ 15,00
-            </span>
-          </div>
-          
-          <div class="summary-divider"></div>
-          
-          <div class="summary-item summary-total">
-            <span>Total</span>
-            <span>R$ 444,60</span>
+        <h1 class="cart-title">Meu Carrinho</h1>
+
+        <div class="cart-content">
+          <!-- Cart Items -->
+          <div class="cart-items">
+            <!-- Items will be loaded dynamically -->
           </div>
 
-          <div class="coupon-section">
-            <input type="text" placeholder="Código de cupom" class="coupon-input">
-            <button class="coupon-btn">Aplicar</button>
-          </div>
+          <!-- Cart Summary -->
+          <div class="cart-summary">
+            <h2 class="summary-title">Resumo do Pedido</h2>
 
-          <button class="checkout-btn" onclick="window.location.href='checkout.html'">
-            <i class="fas fa-lock"></i>
-            Finalizar Compra
-          </button>
+            <div class="summary-item">
+              <span>Subtotal</span>
+              <span>R$ 429,60</span>
+            </div>
 
-          <a href="catalog.html" class="continue-shopping">
-            <i class="fas fa-arrow-left"></i>
-            Continuar Comprando
-          </a>
+            <div class="summary-item">
+              <span>Frete</span>
+              <span class="shipping-info">
+                <i class="fas fa-info-circle" title="Calculado no checkout"></i>
+                R$ 15,00
+              </span>
+            </div>
 
-          <div class="payment-methods">
-            <p class="payment-title">Aceitamos:</p>
-            <div class="payment-icons">
-              <i class="fab fa-cc-visa"></i>
-              <i class="fab fa-cc-mastercard"></i>
-              <i class="fab fa-cc-paypal"></i>
-              <i class="fab fa-pix"></i>
+            <div class="summary-divider"></div>
+
+            <div class="summary-item summary-total">
+              <span>Total</span>
+              <span>R$ 444,60</span>
+            </div>
+
+            <div class="coupon-section">
+              <input type="text" placeholder="Código de cupom" class="coupon-input">
+              <button class="coupon-btn">Aplicar</button>
+            </div>
+
+            <button class="checkout-btn" onclick="proceedToCheckout()">
+              <i class="fas fa-lock"></i>
+              Finalizar Compra
+            </button>
+
+            <a href="catalog.html" class="continue-shopping">
+              <i class="fas fa-arrow-left"></i>
+              Continuar Comprando
+            </a>
+
+            <div class="payment-methods">
+              <p class="payment-title">Aceitamos:</p>
+              <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-pix"></i>
+              </div>
             </div>
           </div>
         </div>
@@ -203,14 +139,51 @@
   <div class="mobile-menu-overlay"></div>
 
   <!-- Footer -->
+  <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2025 SÓ BODY. Todos os direitos reservados.</p>
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="images/whitesobody-removebg-preview.png" alt="SÓ BODY" class="footer-logo-img">
+          <p class="footer-tagline">Onde a moda encontra a atitude. Estilo único para mulheres autênticas.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div class="footer-links-wrapper">
+          <div class="footer-section">
+            <h4>Comprar</h4>
+            <ul>
+              <li><a href="catalog.html?category=bodies">Bodies</a></li>
+              <li><a href="catalog.html?category=bolsas">Bolsas</a></li>
+              <li><a href="catalog.html?category=vestidos">Vestidos</a></li>
+              <li><a href="catalog.html?category=acessorios">Acessórios</a></li>
+              <li><a href="catalog.html">Todos os Produtos</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Institucional</h4>
+            <ul>
+              <li><a href="index.html#sobre">Sobre Nós</a></li>
+              <li><a href="index.html#contato">Contato</a></li>
+              <li><a href="delivery.html">Rastrear Pedido</a></li>
+              <li><a href="#">Trocas e Devoluções</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SÓ BODY - Todos os direitos reservados</p>
+      </div>
     </div>
   </footer>
 
   <!-- Adicionando global.js antes do cart.js para garantir funcionalidade do menu mobile -->
+  <script src="api.js"></script>
   <script src="global.js"></script>
   <script src="cart.js"></script>
 </body>
+
 </html>

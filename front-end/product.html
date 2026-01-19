@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Produto - SÓ BODY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Darker+Grotesque:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Darker+Grotesque:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <!-- Navbar -->
   <nav class="navbar">
     <div class="navbar-brand">
       <span class="brand-logo">
-        <img src="images/whitesobody-removebg-preview.png" alt="Logo SÓ BODY">
+        <a href="index.html">
+          <img src="images/whitesobody-removebg-preview.png" alt="Logo SÓ BODY">
+        </a>
       </span>
     </div>
-    
+
     <div class="navbar-menu">
       <a href="index.html" class="navbar-item">INÍCIO</a>
       <a href="catalog.html" class="navbar-item">PRODUTOS</a>
@@ -27,7 +32,7 @@
       <a href="index.html#contato" class="navbar-item">CONTATO</a>
       <a href="delivery.html" class="navbar-item">RASTREIO</a>
     </div>
-    
+
     <div class="navbar-icons">
       <a href="#" class="navbar-icon search-toggle" aria-label="Buscar">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -50,7 +55,7 @@
         <span class="cart-badge">0</span>
       </a>
     </div>
-    
+
     <button class="navbar-toggle" aria-label="Menu">
       <span></span>
       <span></span>
@@ -96,17 +101,33 @@
           <div class="product-badge-detail new">Novo</div>
         </div>
         <div class="gallery-thumbs">
-          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 1" class="thumb active" data-image="/placeholder.svg?height=600&width=600">
-          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 2" class="thumb" data-image="/placeholder.svg?height=600&width=600">
-          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 3" class="thumb" data-image="/placeholder.svg?height=600&width=600">
-          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 4" class="thumb" data-image="/placeholder.svg?height=600&width=600">
+          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 1" class="thumb active"
+            data-image="/placeholder.svg?height=600&width=600">
+          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 2" class="thumb"
+            data-image="/placeholder.svg?height=600&width=600">
+          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 3" class="thumb"
+            data-image="/placeholder.svg?height=600&width=600">
+          <img src="/placeholder.svg?height=100&width=100" alt="Imagem 4" class="thumb"
+            data-image="/placeholder.svg?height=600&width=600">
         </div>
       </div>
 
-      <div class="product-info-detail">
-        <span class="product-category-badge">Bodies</span>
-        <h1 class="product-title-detail">Body Preto Básico</h1>
-        
+      <div class="product-info-detail" id="moreAboutProduct">
+        <input type="hidden" id="product-id">
+
+        <div class="product-header-edit">
+          <span class="product-category-badge" id="view-category">Bodies</span>
+          <div class="admin-edit-controls" id="admin-controls" style="display: none;">
+            <button class="edit-btn" id="btn-edit-product"><i class="fas fa-edit"></i> Editar</button>
+            <button class="save-btn hidden" id="btn-save-product"><i class="fas fa-save"></i> Salvar</button>
+            <button class="cancel-btn hidden" id="btn-cancel-edit"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="product-title-detail" id="view-title">Carregando...</h1>
+        <input type="text" id="edit-title" class="edit-input hidden" placeholder="Nome do Produto">
+
         <div class="product-rating-detail">
           <div class="stars">
             <i class="fas fa-star"></i>
@@ -115,32 +136,39 @@
             <i class="fas fa-star"></i>
             <i class="fas fa-star"></i>
           </div>
-          <span class="rating-count">(25 avaliações)</span>
+          <span class="rating-count">(Avaliações)</span>
         </div>
 
+        <!-- Price -->
         <div class="product-price-detail">
-          <span class="price-main">R$ 89,90</span>
-          <span class="price-installment">ou 3x de R$ 29,97 sem juros</span>
+          <span class="price-main" id="view-price">R$ 0,00</span>
+          <input type="number" id="edit-price" class="edit-input hidden" step="0.01" placeholder="Preço">
+          <span class="price-installment">ou 3x sem juros</span>
         </div>
 
+        <!-- Description -->
         <div class="product-description">
-          <p>Body básico preto confeccionado em malha canelada de alta qualidade. Design versátil e confortável, perfeito para compor diversos looks do dia a dia ou para ocasiões especiais.</p>
+          <p id="view-description">Carregando descrição...</p>
+          <textarea id="edit-description" class="edit-input hidden" rows="4"
+            placeholder="Descrição do produto"></textarea>
+        </div>
+
+        <!-- Image URL (Admin Only) -->
+        <div class="admin-field hidden" id="admin-image-field">
+          <label>URL da Imagem:</label>
+          <input type="text" id="edit-image" class="edit-input" placeholder="https://...">
         </div>
 
         <div class="product-options">
           <div class="option-group">
             <label class="option-label">Tamanho</label>
-            <div class="size-buttons">
+            <div class="size-buttons" id="size-selector">
               <button class="size-btn" data-size="PP">PP</button>
               <button class="size-btn active" data-size="P">P</button>
               <button class="size-btn" data-size="M">M</button>
               <button class="size-btn" data-size="G">G</button>
               <button class="size-btn" data-size="GG">GG</button>
             </div>
-            <a href="#" class="size-guide-link">
-              <i class="fas fa-ruler"></i>
-              Guia de tamanhos
-            </a>
           </div>
 
           <div class="option-group">
@@ -150,10 +178,11 @@
               <input type="number" class="qty-input" value="1" min="1" max="10" id="qty-value">
               <button class="qty-btn" id="qty-plus">+</button>
             </div>
-            <span class="stock-info">
+            <span class="stock-info" id="view-stock">
               <i class="fas fa-check"></i>
-              Em estoque (15 unidades)
+              Em estoque
             </span>
+            <input type="number" id="edit-stock" class="edit-input hidden" placeholder="Estoque">
           </div>
         </div>
 
@@ -182,51 +211,6 @@
               <strong>Troca Grátis</strong>
               <p>Até 30 dias após a compra</p>
             </div>
-          </div>
-          <div class="feature-item-detail">
-            <i class="fas fa-shield-alt"></i>
-            <div>
-              <strong>Compra Segura</strong>
-              <p>Ambiente 100% protegido</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-details-tabs">
-          <div class="tab-buttons">
-            <button class="tab-btn active" data-tab="details">Detalhes</button>
-            <button class="tab-btn" data-tab="care">Cuidados</button>
-            <button class="tab-btn" data-tab="shipping">Entrega</button>
-          </div>
-          
-          <div class="tab-content active" id="details-tab">
-            <ul class="detail-list">
-              <li><strong>Material:</strong> 95% Algodão, 5% Elastano</li>
-              <li><strong>Cor:</strong> Preto</li>
-              <li><strong>Modelagem:</strong> Ajustada ao corpo</li>
-              <li><strong>Decote:</strong> Redondo</li>
-              <li><strong>Manga:</strong> Sem manga</li>
-              <li><strong>Fechamento:</strong> Colchetes na parte inferior</li>
-            </ul>
-          </div>
-          
-          <div class="tab-content" id="care-tab">
-            <ul class="detail-list">
-              <li>Lavar à máquina em água fria</li>
-              <li>Não usar alvejante</li>
-              <li>Secar à sombra</li>
-              <li>Passar em temperatura baixa</li>
-              <li>Não lavar a seco</li>
-            </ul>
-          </div>
-          
-          <div class="tab-content" id="shipping-tab">
-            <ul class="detail-list">
-              <li>Prazo de entrega: 5 a 10 dias úteis</li>
-              <li>Frete calculado no checkout</li>
-              <li>Frete grátis para compras acima de R$ 199</li>
-              <li>Rastreamento disponível</li>
-            </ul>
           </div>
         </div>
       </div>
@@ -301,7 +285,7 @@
           </div>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
         <p>&copy; 2025 SÓ BODY. Todos os direitos reservados.</p>
         <p class="footer-credit">Desenvolvido com <i class="fas fa-heart"></i> para mulheres autênticas</p>
@@ -313,4 +297,5 @@
   <script src="global.js"></script>
   <script src="product.js"></script>
 </body>
+
 </html>
